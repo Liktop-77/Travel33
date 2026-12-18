@@ -1,0 +1,46 @@
+{% set options=picks(t.place) %}
+<section class="guide">
+<h2>Гид по городу · {{t.place}}</h2>
+<details class="origins"><summary>Источники и условия подбора</summary>
+{% if online %}
+<p>Подборки Google Maps обновляются при открытии. Диапазон цен заведения может отличаться от вашего среднего чека.</p>
+{% elif selected and selected!='RU' %}
+<p>Рестораны · <a href="https://restaurantguru.com/" target="_blank" rel="noreferrer">Restaurant Guru</a>. Оценки пересчитаны с 5 на 10. Чек ориентировочный, для сметы берём верхнюю границу. Отели · HotelsCombined. Билеты и экскурсии · Tiqets и Civitatis. Цены пересчитываются по курсу ЦБ из валюты источника. Тарифы справочные, доступность на ваши даты проверяйте у поставщика. Резервный путеводитель · <a href="https://en.wikivoyage.org/" target="_blank" rel="noreferrer">Wikivoyage</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. Проверьте стоимость перед поездкой. Фильтры цены и рейтинга скрывают места без этих данных.</p>
+{% else %}
+<p>Фото, оценки и средний чек по данным «Афиши» и 101Hotels. Цены ориентировочные. Стоимость номера на ваши даты уточняйте у отеля.</p>
+{% endif %}
+</details>
+{% include 'budget_picker.html' %}
+<article id="air" data-category="1" data-label="Транспорт">
+<div class="guidehead"><h2>Перелёт туда и обратно</h2><b>{{dates(t.start,t.end)}}</b></div>
+{% if future %}
+<form id="airports" action="/{{t.id}}/flights" method="post">
+<input type="hidden" name="csrf" value="{{token}}">
+<label>Откуда<input required name="origin" value="Краснодар" placeholder="Город или код IATA" list="airCities" autocomplete="off"></label>
+<datalist id="airCities"></datalist>
+<label>Куда<input required name="target" value="{{arrival or t.place}}" placeholder="Город или код IATA"></label>
+<label>Источник<select name="provider"><option value="aviasales">Aviasales</option><option value="google">Google Авиабилеты</option></select></label>
+<button type="submit">Найти рейсы</button></form>
+<small>Один пассажир, экономкласс. Ищем на даты поездки. Цена и наличие уточняются у поставщика.</small>
+<div id="fares" aria-live="polite"></div>
+{% else %}<p>Дата вылета уже прошла. Для поиска билетов выберите поездку с будущими датами.</p>{% endif %}</article>
+{% if hotel_url %}<article class="staySearch"><div><h2>Проживание · {{dates(t.start,t.end)}}</h2>1 гость · 1 номер · ночей {{s.days-1}}</div><a href="{{hotel_url}}" target="_blank" rel="noreferrer">Отели на эти даты ↗</a></article>{% endif %}
+{% for title,idx,query in [('Куда сходить',3,'развлечения музеи билеты'),('Где поесть',2,'рестораны меню средний чек'),('Где остановиться',1,'отели цены за ночь отзывы')] %}
+{% set row=s.rows[idx] %}
+<section id="{{'dining' if idx==2 else 'sights' if idx==3 else 'stays'}}" class="selection"  data-category="{{idx+1}}" data-label="{{row[0]}}">
+<div class="guidehead"><h2>{{title}}</h2><a target="_blank" rel="noreferrer" href="https://ya.ru/search/?text={{(t.place ~ ' ' ~ query)|urlencode}}">Найти в интернете ↗</a></div>
+<p>{{row[0]}} · План {{row[1]|money}}{% if s.checks[idx] is not none %} · Ваш средний чек {{s.checks[idx]|money}}{% endif %}
+{% if idx==1 and s.days>1 and row[1] %} · По смете до {{(row[1]//(s.days-1))|money}} за ночь (ночей {{s.days-1}}){% endif %}</p>
+{% if idx==1 %}<p class="stayStatus" role="status">{% if hotel_url %}Проверяем предложения Островка на {{dates(t.start,t.end)}}…{% elif not future %}Даты прошли. Ниже справочные цены без проверки наличия.{% elif s.days==1 %}Поездка без ночёвки. Ниже справочные цены за ночь.{% else %}Для города доступны только справочные цены.{% endif %}</p>{% endif %}
+<div class="places live" data-url="/{{t.id}}/recommend/{{idx}}" {% if idx==1 and hotel_url %}data-period="{{dates(t.start,t.end)}}"{% endif %} aria-live="polite">Ищем места…</div>
+<div class="places local">{% if options %}<small style="flex-basis:100%">Подборка от 13 декабря 2026 года</small>{% endif %}
+{% set offset=loop.index0*2 %}
+{% for name,why,price,url in options[offset:offset+2] %}
+<article><h3>{{name}}</h3><p>{{why}}</p><strong>{{price}}</strong>
+<div class="guidehead"><button type="button" class="choose" data-place="{{name}}" data-note="{{title}} · {{why}}">Выбрать</button><a href="{{url}}" target="_blank" rel="noreferrer">{{'Сайт отеля' if idx==1 else 'Источник'}} ↗</a></div></article>
+{% endfor %}
+</div>
+<p class="empty" hidden>Нет подходящих мест. Попробуйте увеличить цену или снизить рейтинг.</p>
+<button type="button" class="more" hidden></button></section>
+{% endfor %}
+</section>

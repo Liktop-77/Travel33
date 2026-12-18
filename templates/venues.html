@@ -1,0 +1,16 @@
+{% if cards %}
+{% for card in cards %}
+<article data-stars="{{card.rating or 0}}" data-scale="5">
+{% if card.photo %}
+<img class="venue" loading="lazy" referrerpolicy="no-referrer" alt="" src="/guide-photo/{{card.photo}}" onerror="this.hidden=true">
+{% for author,url in card.authors %}<small>Фото · {% if url %}<a href="{{url}}" rel="noreferrer" target="_blank">{{author}}</a>{% else %}{{author}}{% endif %}</small>{% endfor %}
+{% endif %}
+<h3>{{card.name}}</h3>
+<p>{{card.address}}</p>
+<b>{{'★ ' ~ card.rating ~ ' / 5 · оценок ' ~ card.count if card.rating else 'Пока нет рейтинга'}}</b>
+<strong>{{card.price}}</strong>
+{% for author,url in card.sources %}{% if url %}<a href="{{url}}" rel="noreferrer" target="_blank">{{author}}</a>{% else %}{{author}}{% endif %}{% endfor %}
+<div class="guidehead"><button type="button" class="choose" data-place="{{card.name}}" data-note="{{card.address or card.name}}">Выбрать</button>
+{% if card.url %}<a href="{{card.url}}" target="_blank" rel="noreferrer">Google Maps ↗</a>{% else %}Google Maps{% endif %}</div></article>
+{% endfor %}
+{% else %}<p>Google Maps не нашёл мест по этому запросу.</p>{% endif %}

@@ -1,0 +1,504 @@
+{
+  "Milan": {
+    "1": [
+      {
+        "name": "Hotel Centrale",
+        "address": "Via Gianfranco Zuretti 46",
+        "url": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico#Hotel_Centrale",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Hotel d’Este",
+        "address": "Viale Bligny 23",
+        "url": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico#Hotel_d’Este",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Hotel Uptown Palace",
+        "address": "Via Santa Sofia 10",
+        "url": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico#Hotel_Uptown_Palace",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Max Brown Hotel Missori",
+        "address": "Via Lentasio 3",
+        "url": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico#Max_Brown_Hotel_Missori",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      }
+    ],
+    "2": [
+      {
+        "name": "Luna Rossa",
+        "address": "Via Broletto, 26",
+        "url": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico#Luna_Rossa",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Spontini",
+        "address": "Via Santa Radegonda, 11",
+        "url": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico#Spontini",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Il panino del laghetto",
+        "address": "Via Laghetto, 7",
+        "url": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico#Il_panino_del_laghetto",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Bistrot Brun'ora",
+        "address": "Via Amedei, 5",
+        "url": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico#Bistrot_Brun'ora",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      }
+    ],
+    "3": [
+      {
+        "name": "Duomo",
+        "address": "Piazza Duomo",
+        "url": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico#Duomo",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "San Maurizio al Monastero Maggiore",
+        "address": "Corso Magenta, 15",
+        "url": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico#San_Maurizio_al_Monastero_Maggiore",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Basilica di Sant'Ambrogio",
+        "address": "Piazza San Ambrogio",
+        "url": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico#Basilica_di_Sant'Ambrogio",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Basilica di San Lorenzo Maggiore",
+        "address": "",
+        "url": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico#Basilica_di_San_Lorenzo_Maggiore",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      }
+    ]
+  },
+  "Dubai": {
+    "1": [
+      {
+        "name": "Ascot Hotel",
+        "address": "Khalid bin Al Waleed Rd",
+        "url": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai#Ascot_Hotel",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Grand Hyatt Dubai",
+        "address": "",
+        "url": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai#Grand_Hyatt_Dubai",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Raffles Dubai",
+        "address": "Sheikh Rashid Rd",
+        "url": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai#Raffles_Dubai",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      }
+    ],
+    "2": [
+      {
+        "name": "Gharana",
+        "address": "Sheikh Zayed Road",
+        "url": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai#Gharana",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Basta Art Cafe",
+        "address": "Bastakiya",
+        "url": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai#Basta_Art_Cafe",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Gazebo",
+        "address": "Kuwait St",
+        "url": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai#Gazebo",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Ravi Restaurant",
+        "address": "near Mussala Tower",
+        "url": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai#Ravi_Restaurant",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      }
+    ],
+    "3": [
+      {
+        "name": "Al Fahidi Historical Neighbourhood",
+        "address": "Al Fahidi (19th) St crossing ManKhool Rd, north-east of Al Souk Al Kabeer community",
+        "url": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai#Al_Fahidi_Historical_Neighbourhood",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Sheikh Mohammed Centre for Cultural Understanding",
+        "address": "Al Musalla Rd",
+        "url": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai#Sheikh_Mohammed_Centre_for_Cultural_Understanding",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Creek Park",
+        "address": "Al Riyadh St, Umm Hurair 2",
+        "url": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai#Creek_Park",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Dubai Dolphinarium",
+        "address": "Creek Park gate 1",
+        "url": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai#Dubai_Dolphinarium",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      }
+    ]
+  },
+  "Paris": {
+    "1": [
+      {
+        "name": "Centre International BVJ Paris-Louvre",
+        "address": "20, rue Jean-Jacques Rousseau",
+        "url": "https://en.wikivoyage.org/wiki/Paris/1st_arrondissement#Centre_International_BVJ_Paris-Louvre",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Hotel Karraz",
+        "address": "12, rue Mondétour",
+        "url": "https://en.wikivoyage.org/wiki/Paris/1st_arrondissement#Hotel_Karraz",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Hôtel Montpensier",
+        "address": "12, rue de Richelieu",
+        "url": "https://en.wikivoyage.org/wiki/Paris/1st_arrondissement#Hôtel_Montpensier",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Hôtel Saint-Honoré",
+        "address": "85, rue Saint-Honoré",
+        "url": "https://en.wikivoyage.org/wiki/Paris/1st_arrondissement#Hôtel_Saint-Honoré",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      }
+    ],
+    "2": [
+      {
+        "name": "L'Express Bar",
+        "address": "23 Rue du Roule",
+        "url": "https://en.wikivoyage.org/wiki/Paris/1st_arrondissement#L'Express_Bar",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Pizza Nelly.",
+        "address": "19 Rue Duphot",
+        "url": "https://en.wikivoyage.org/wiki/Paris/1st_arrondissement#Pizza_Nelly.",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Lemoni Café",
+        "address": "5, rue Hérold",
+        "url": "https://en.wikivoyage.org/wiki/Paris/1st_arrondissement#Lemoni_Café",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Chez Denise",
+        "address": "5, rue Prouvaires",
+        "url": "https://en.wikivoyage.org/wiki/Paris/1st_arrondissement#Chez_Denise",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      }
+    ],
+    "3": [
+      {
+        "name": "Colonne Vendôme",
+        "address": "",
+        "url": "https://en.wikivoyage.org/wiki/Paris/1st_arrondissement#Colonne_Vendôme",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "La Conciergerie",
+        "address": "",
+        "url": "https://en.wikivoyage.org/wiki/Paris/1st_arrondissement#La_Conciergerie",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Église Saint-Eustache",
+        "address": "",
+        "url": "https://en.wikivoyage.org/wiki/Paris/1st_arrondissement#Église_Saint-Eustache",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Jardin des Tuileries",
+        "address": "",
+        "url": "https://en.wikivoyage.org/wiki/Paris/1st_arrondissement#Jardin_des_Tuileries",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      }
+    ]
+  },
+  "Istanbul": {
+    "1": [
+      {
+        "name": "Blue Tuana Hotel",
+        "address": "Akbıyık Değirmen Sk 3",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula#Blue_Tuana_Hotel",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Star Holiday Hotel",
+        "address": "Divanyolu Cd 10",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula#Star_Holiday_Hotel",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Deniz Houses Hotel",
+        "address": "Çayıroğlu Sk 16",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula#Deniz_Houses_Hotel",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Istanbul Holiday Hotel",
+        "address": "Küçük Ayasofya Cd 28",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula#Istanbul_Holiday_Hotel",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      }
+    ],
+    "2": [
+      {
+        "name": "Osman Gourmet Restaurant",
+        "address": "Klodfarer Cd 27/B",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula#Osman_Gourmet_Restaurant",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Karadeniz Aile Pide ve Kebap Salonu",
+        "address": "Hacı Tahsinbey Sk",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula#Karadeniz_Aile_Pide_ve_Kebap_Salonu",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Meşhur Pideci Orhan Usta",
+        "address": "Macuncu Sk 5A",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula#Meşhur_Pideci_Orhan_Usta",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Pak Pide Pizza Salonu",
+        "address": "Paşa Cami Sk 27",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula#Pak_Pide_Pizza_Salonu",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      }
+    ],
+    "3": [
+      {
+        "name": "Sultanahmet Mosque",
+        "address": "At Meydani Cd 10",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula#Sultanahmet_Mosque",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Hagia Sophia",
+        "address": "Ayasofya Meydanı",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula#Hagia_Sophia",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Topkapı Palace",
+        "address": "Babı Hümayun Cd 1",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula#Topkapı_Palace",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      },
+      {
+        "name": "Turkish and Islamic Arts Museum",
+        "address": "Atmeydanı Sk 12",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul/Historical_Peninsula#Turkish_and_Islamic_Arts_Museum",
+        "source": "Wikivoyage",
+        "rating": null,
+        "image": "",
+        "credit": "",
+        "raw": ""
+      }
+    ]
+  }
+}

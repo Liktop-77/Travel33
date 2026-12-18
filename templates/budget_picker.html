@@ -1,0 +1,26 @@
+{% set room=[0,[s.left,t.cap-s.planned]|min]|max %}
+<article id="filters" data-room="{{room}}" data-a="{{pricing.totals.a}}" data-b="{{pricing.totals.b}}" data-plan="{{s.planned}}" data-cap="{{t.cap}}" data-left="{{s.left}}" data-nights="{{[1,s.days-1]|max}}">
+<div class="available">Для новых мест <strong>{{room|money}}</strong></div>
+<p>Учитываем и смету, и расходы. Сначала показываем места по бюджету. Для отеля считаем весь срок (ночей {{[1,s.days-1]|max}}), для чека — верхнюю границу.</p>
+<form id="criteria">
+<label>Цена до, ₽<input id="ceiling" inputmode="decimal" placeholder="Любая сумма" pattern="[0-9]{1,14}([.,][0-9]{1,2})?"></label>
+<label>Рейтинг от, из 10<input id="stars" type="number" step="0.1" min="0" max="10" placeholder="Любой"></label>
+<label class="tick"><input id="fits" type="checkbox"> Только по бюджету</label>
+<button type="reset">Сбросить</button>
+</form>
+<small>При фильтрации скрываем места без выбранного показателя. Цены «от» могут вырасти.</small>
+</article>
+<dialog id="pick" aria-labelledby="selected">
+<button type="button" id="dismiss" aria-label="Закрыть">×</button>
+<h2 id="selected"></h2>
+<form class="entry" method="post" action="/{{t.id}}/itinerary" id="savePlace">
+<input type="hidden" name="csrf" value="{{token}}">
+<input type="hidden" name="place"><input type="hidden" name="category">
+{% include 'branch_picker.html' %}
+<label>Дата посещения или заезда<input type="date" name="day" required min="{{t.start}}" max="{{t.end}}" value="{{t.start}}"></label>
+<label>Время на месте<input type="time" name="clock"></label><label>Заметка<input name="note" required></label>
+<label class="tick"><input name="include" type="checkbox" value="yes" checked>Добавить отдельную статью в смету</label>
+<label id="sumLabel"><span></span><input name="amount" required inputmode="decimal" placeholder="Укажите сумму" pattern="[0-9]{1,14}([.,][0-9]{1,2})?"><small id="basis"></small></label>
+<div id="after" aria-live="polite"></div><b class="red" id="issue" role="alert"></b>
+<button type="submit">Добавить в маршрут и смету</button>
+</form><button type="button" id="starPlace">♡ В избранное</button> <a href="/{{t.id}}/route?desk=1">Органайзер →</a></dialog>

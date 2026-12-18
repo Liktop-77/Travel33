@@ -1,0 +1,31 @@
+{% if options %}
+<p>{{'Aviasales · ранее найденные цены' if avia else 'Google Авиабилеты'}} · Время местное. Пересадки указаны для рейса туда. Цена за одного туда и обратно. Багаж может оплачиваться отдельно.</p>
+<label class="tick"><input id="directOnly" type="checkbox"> Только прямые рейсы</label>
+{% for f in options %}
+<article class="flight itinerary" data-direct="{{1 if f.stops=='Прямой рейс' else 0}}"  data-unit="{{f.amount}}">
+<div><b>{{f.company}}</b><div class="times">{{f.departure}}{% if f.arrival %} → {{f.arrival}}{% endif %}</div>{{f.path}} · {{f.duration}}</div>
+<div>{{f.stops}}{% if f.transfer %}<br><small>{{f.transfer}}</small>{% endif %}</div>
+<div><strong>{{f.amount|money}}</strong></div>
+<button class="choose" type="button" data-clock="{{f.departure}}" data-place="Перелёт {{f.path}} · {{f.departure}}" data-note="{{f.company}} · {{f.departure}}{% if f.arrival %} → {{f.arrival}}{% endif %} · {{f.stops}} {{f.transfer}} · туда и обратно до {{trip.end}}">В смету</button>
+</article>
+ {% endfor %}
+<button type="button" id="moreFlights" hidden>Ещё рейсы</button>
+{% else %}
+<p>{{'Aviasales · один пассажир, туда и обратно' if avia else 'Google Авиабилеты · расписание с ценами недоступно'}}</p>
+{% for f in fares %}
+<article data-unit="{{f.amount}}" class="flight">
+<div><b>{{f.day}} — {{f.back}}</b><div>{{src}} → {{dst}} → {{src}} · ранее найденная цена</div></div>
+<strong>{{f.amount|money}}</strong>
+<button class="choose" type="button" data-place="Перелёт {{src}} → {{dst}}" data-note="Туда и обратно · {{f.day}} — {{f.back}}">В смету</button>
+</article>
+{% if loop.last and loop.length>3 %}<button type="button" id="moreFlights">Ещё рейсы</button>{% endif %}
+{% else %}
+<p>Нет подтверждённого совпадения по обеим датам. Проверьте цену по ссылке или смените источник поиска.</p>
+<article class="flight" data-unit=""><strong>{{src}} → {{dst}} → {{src}}</strong><button class="choose" type="button" data-place="Перелёт {{src}} → {{dst}}" data-note="Билеты туда и обратно · {{trip.start}} — {{trip.end}}">Ввести цену</button></article>
+{% endfor %}
+{% endif %}
+<div class="searchLinks"><a target="_blank" rel="noreferrer" href="{{link}}">{{'Aviasales' if 'aviasales.ru/' in link else 'KAYAK'}} · проверить на даты поездки ↗</a>{% if not avia %}<a target="_blank" rel="noreferrer" href="{{google}}">Google Авиабилеты ↗</a>{% endif %}</div>
+{% if nearby and not fares %}<details class="otherDates" open><summary>Aviasales · цены на другие даты</summary>
+<p>Для сравнения по направлению {{src}} → {{dst}} → {{src}}. Эти варианты не подходят под даты поездки.</p>
+{% for f in nearby %}<div>{{f.day}} — {{f.back}} · <b>{{f.amount|money}}</b></div>{% endfor %}</details>{% endif %}
+<p id="noFlight" hidden>Рейсов с такими условиями нет. Измените фильтры.</p>

@@ -1,0 +1,33 @@
+{% macro hidden(op,id='') %}<input type="hidden" name="csrf" value="{{token}}"><input type="hidden" name="op" value="{{op}}"><input type="hidden" name="id" value="{{id}}">{% endmacro %}
+{% macro datebox() %}<label>Дата<input type="date" name="day" required min="{{t.start}}" max="{{t.end}}" value="{{t.start}}"></label><label>Время на месте<input type="time" name="clock"></label>{% endmacro %}
+{% set target='/'~t.id~'/tools/save' %}
+<section class="toolGrid deskGrid">
+{% for kind,title in [('task','Перед выездом'),('booking','Мои бронирования'),('favorite','Избранное')] %}
+{% set rows=tools.notes|selectattr('kind','equalto',kind)|list %}
+<article><h2>{{title}}</h2>
+{% if kind=='task' %}<p>Выполнено {{rows|selectattr('done')|list|length}} из {{rows|length}}</p>{% endif %}
+{% for r in rows %}<div class="record">
+{% if r.day %}<small>{{r.day}} {{r.clock}}</small>{% endif %}
+<div class="pair"><b class="{{'crossed' if r.done}}">{{r.title}}</b>
+{% if kind=='task' %}<form action="{{target}}" method="post">{{hidden('toggle',r.id)}}<button class="soft">{{'Вернуть' if r.done else 'Готово'}}</button></form>{% endif %}</div>
+{% if r.detail %}<p>{{r.detail}}</p>{% endif %}
+{% if kind=='favorite' %}<small>{{cats[r.category]}} · {{r.amount|money if r.amount!=none else 'Без цены'}}</small>
+<details><summary>Добавить в маршрут</summary><form action="{{target}}" method="post" class="flow">{{hidden('transfer',r.id)}}{% include 'branch_picker.html' %}{{datebox()}}
+<label>Стоимость, ₽<input name="estimate" inputmode="decimal" value="{% if r.amount!=none %}{{r.amount//100}},{{'%02d'|format(r.amount%100)}}{% endif %}"></label>
+<label><input name="include" type="checkbox"> Также добавить в смету</label><button>Добавить</button></form></details>{% endif %}
+<form action="{{target}}" method="post" onsubmit="return confirm('Удалить запись?')">{{hidden('remove',r.id)}}<button class="remove">Удалить</button></form></div>
+{% else %}{% if kind=='favorite' %}<p>Откройте место в <a href="/{{t.id}}/route?guide=1">гиде</a> и нажмите «В избранное» в окне выбора.</p>{% endif %}{% endfor %}
+{% if kind!='favorite' %}<form class="flow" action="{{target}}" method="post">{{hidden(kind)}}
+<label>{{'Новая задача' if kind=='task' else 'Объект бронирования'}}<input required name="title" placeholder="{{'Проверить документы' if kind=='task' else 'Отель или ресторан'}}"></label>
+{% if kind=='booking' %}{{datebox()}}<label>Адрес и номер подтверждения<input name="detail"></label>{% endif %}
+<button>{{'Добавить задачу' if kind=='task' else 'Сохранить бронь'}}</button></form>{% endif %}
+</article>{% endfor %}
+<article id="sky" data-url="/{{t.id}}/tools/weather">
+<div class="skyLabel">Погода в поездке</div><h2>{{t.place}}</h2>
+<div id="outlook" role="status">Загружаем прогноз…</div>
+<div id="skyBody" hidden>
+<div id="weatherPanel" role="tabpanel" aria-live="polite"></div>
+<div id="weatherDays" role="tablist" aria-label="Прогноз по дням"></div>
+<div class="conditions"></div></div>
+<a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo ↗</a></article>
+</section><script defer src="/static/weather.js"></script>

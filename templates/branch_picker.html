@@ -1,0 +1,3 @@
+<label>Ветка маршрута<select name="lane">
+{% for k in ['a','b'] %}<option value="{{k}}" {{'selected' if k==pricing.active}}>{{'А' if k=='a' else 'Б'}} · {{pricing.names[k]}}</option>{% endfor %}
+<option value="both">Общий пункт · обе ветки</option></select></label>

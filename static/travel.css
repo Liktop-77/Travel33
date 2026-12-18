@@ -1,0 +1,29 @@
+#sheet .entry{gap:10px;grid-template-columns:minmax(0,1fr)}
+#sheet .entry:has([name=start]){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+#sheet .entry>*{grid-column:1/-1}
+#sheet label:has([name=start]),#sheet label:has([name=end]){grid-column:auto}
+.citybox{position:relative;z-index:3;height:0;margin:-5px 0}
+#suggestions{position:absolute;width:100%;border-radius:16px;background:var(--panel);box-shadow:0 12px 36px #071a3540;border:1px solid var(--edge);max-height:210px;overflow:auto;padding:5px}
+#suggestions button{color:inherit;background:transparent;border-radius:10px;display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;gap:8px;font-size:.95rem;padding:10px}
+#suggestions small{color:var(--muted);font-weight:400;text-align:right}
+#suggestions button:hover,#suggestions [aria-selected=true]{background:var(--edge)}
+.fx{font-size:.92rem;padding:16px 22px;line-height:1.75}
+.fx b{margin-right:16px}
+.fx a{display:inline-block;margin-left:8px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+#previewRate{font-size:.84rem;padding:0 4px}
+#calendar{width:min(97vw,364px);background:white;color:#162d41;padding:20px 10px}
+#calendar h2{margin-left:14px;font-size:1.16rem}
+#calClose{float:right;padding:0;width:32px;height:32px;background:#edf2f7;color:#16344e;font-size:1.2rem;margin-right:10px}
+#calBody .flatpickr-calendar{box-shadow:none;margin:auto;color-scheme:light}
+#calBody input.cur-year{height:auto;display:inline;margin:0;color:#16344e;background:white}
+#calBody select{height:auto;margin:0;color:#16344e;background:white}
+#calBody .flatpickr-day.selected{background:#006bd7;border-color:#006bd7}
+input[type=date]{cursor:pointer;padding-inline:9px}
+input[type=date]::-webkit-calendar-picker-indicator{pointer-events:none}
+@media(max-width:370px){#calBody{zoom:.88}#sheet label:has([name=start]),#sheet label:has([name=end]){grid-column:1/-1}}
+@media(max-height:700px){#sheet{padding:16px}#sheet .entry{gap:6px}#suggestions{max-height:155px}}
+#calBody>.flatpickr-input{display:none}
+#calBody .flatpickr-current-month{display:flex;align-items:center;justify-content:center;padding:0;gap:6px}
+#calBody .flatpickr-current-month select{width:auto;display:inline-block;font-size:1rem}
+#calBody .flatpickr-current-month .numInputWrapper{width:72px}
+#calBody input.cur-year{padding:0 2px;font:600 1rem system-ui;border:none}

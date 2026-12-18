@@ -1,0 +1,98 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{'О городе' if about else 'Органайзер' if tab=='route' and request.args.get('desk')=='1' else tabs[tab]}} · В пути</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/ui.js"></script><link rel="stylesheet" href="/static/flatpickr.min.css"><link rel="stylesheet" href="/static/travel.css">
+<script defer src="/static/flatpickr.min.js"></script><script defer src="/static/ru.js"></script><script defer src="/static/travel.js"></script><link rel="stylesheet" href="/static/planner.css"><link rel="stylesheet" href="/static/insights.css"><link rel="stylesheet" href="/static/glass.css"><link rel="stylesheet" href="/static/roadmap.css"></head><body>
+<div class="landscape" aria-hidden="true"></div>
+{% macro dates(a,b) -%}
+{% set m=' января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split() %}
+{{a[8:]|int}}{% if a[:7]!=b[:7] %} {{m[a[5:7]|int-1]}}{% if a[:4]!=b[:4] %} {{a[:4]}}{% endif %}{% endif %}{% if a!=b %}–{{b[8:]|int}}{% endif %} {{m[b[5:7]|int-1]}} {{b[:4]}}
+{%- endmacro %}
+{% set action=dict(trips='Новая поездка',plan='Добавить статью',expenses='Новый расход',route='Добавить пункт')[tab] %}
+<header><div id="scene"><img src="/static/lake.jpg" alt=""><div id="lens"></div></div>
+<div class="wrap"><a class="brand" href="/"><svg width="35" height="35" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2" fill="none"/><path fill="currentColor" d="M28 8 21 21 8 28 15 15Z"/><circle cx="18" cy="18" r="2" fill="#215977"/></svg>В пути</a>
+{% if t %}<a class="back" href="/">‹ Все поездки</a>{% endif %}
+<h1>{{t.title if t else 'Мои поездки'}}</h1>
+{% if t %}<div>{{t.place}} · {{dates(t.start,t.end)}} · Дней в поездке {{s.days}}</div>{% endif %}
+<button id="new"><span>＋</span> {{action}}</button></div></header>
+<main class="wrap">
+{% if t %}
+{% set guide=not about and tab=='route' and request.args.get('guide')=='1' %}
+{% set desk=tab=='route' and not about and not guide and request.args.get('desk')=='1' %}
+<nav aria-label="Поездка">{% for k in ['plan','expenses','route'] %}<a class="{{'active' if tab==k and not desk and not guide and not about}}" href="/{{t.id}}/{{k}}">{{tabs[k]}}</a>{% endfor %}<a class="{{'active' if guide}}" href="/{{t.id}}/route?guide=1">Гид</a><a class="{{'active' if about}}" href="/{{t.id}}/route?about=1">О городе</a><a class="{{'active' if desk}}" href="/{{t.id}}/route?desk=1">Органайзер</a></nav>
+{% for msg in get_flashed_messages() %}<p class="warn">{{msg}}</p>{% endfor %}
+{% if desk %}{% include 'desk.html' %}{% elif about %}{% include 'about.html' %}{% else %}
+<section class="metrics glassPane">
+{% for caption,n in [('Лимит',t.cap),('Потрачено',s.total),('Превышение' if s.left<0 else 'Остаток',s.left|abs),('Среднее за день по полной длительности',s.avg)] %}
+<div><span>{{caption}}</span><strong class="{{'red' if loop.index==3 and s.left<0}}">{{n|money}}</strong></div>{% endfor %}
+</section>
+{% if selected and selected!='RU' %}<article class="fx" data-cc="{{selected}}" data-left="{{s.left}}"><b>Валюта поездки</b><span role="status">Загружаем курс…</span></article>{% endif %}
+{% if guide or tab=='plan' %}
+<article id="branchBudget"><div class="maphead"><h2>Смета по веткам</h2><a href="/{{t.id}}/route#map">Схема поездки →</a></div>
+<form action="/{{t.id}}/route/options" method="post" class="choices">
+<input type="hidden" name="csrf" value="{{token}}"><input type="hidden" name="back" value="{{'guide' if guide else 'plan'}}">
+{% for k in ['a','b'] %}
+<input type="hidden" name="{{k}}" value="{{pricing.names[k]}}">
+<button name="chosen" value="{{k}}" aria-pressed="{{'true' if k==pricing.active else 'false'}}">
+<small>{{'А' if k=='a' else 'Б'}} · {{pricing.names[k]}} {{'✓' if k==pricing.active}}</small>
+<b>{{pricing.totals[k]|money}}</b></button>{% endfor %}</form>
+<small>{{'Подбор и фильтры учитывают выбранную ветку.' if guide else 'В таблице и CSV — выбранная ветка и общие статьи.'}} Введённые вручную статьи общие.</small></article>
+{% endif %}
+{% if s.planned>t.cap %}<p class="warn">План превышает лимит на {{(s.planned-t.cap)|money}}</p>{% endif %}
+{% if guide %}{% include 'guide.html' %}{% elif tab=='route' %}{% include 'agenda.html' %}{% else %}
+{% if tab=='expenses' %}{% include 'charts.html' %}{% endif %}
+{% if tab=='plan' %}
+{% include 'analysis.html' %}
+<article><h2>По категориям</h2><table><tr><th>Категория</th><th>План</th><th>Факт</th><th>Факт − план</th><th>Средний чек</th></tr>
+{% for name,p,f,d,unplanned in s.rows %}
+<tr><td>{{name}} {% if unplanned %}<small>Без плана</small>{% endif %}</td><td>{{p|money}}</td><td>{{f|money}}</td><td class="{{'red' if d>0}}">{{'+' if d>0}}{{d|money}}</td><td>{{s.checks[loop.index0]|money if s.checks[loop.index0] is not none else '—'}}</td></tr>
+{% endfor %}<tr class="total"><td>Всего</td><td>{{s.planned|money}}</td><td>{{s.total|money}}</td><td>{{(s.total-s.planned)|money}}</td><td>—</td></tr></table><footer>Средний чек — сумма расходов категории за поездку, делённая на число платежей. Прочерк означает, что платежей нет.</footer></article>
+{% endif %}
+<article>{% if tab in ['plan','expenses'] %}<a style="float:right" href="?csv=1">Скачать CSV ↓</a>{% endif %}
+<h2>{{'Статьи плана' if tab=='plan' else tabs[tab]}}</h2>
+{% if items %}<table><tr>{% for k in keys %}<th>{{labels[k]}}</th>{% endfor %}<th></th></tr>
+{% for row in items %}<tr>{% for k in keys %}<td>
+{% if k=='title' %}<a href="/{{row.id}}/plan">{{row.title}} →</a>{% if row.sample %} <small>Учебная поездка</small>{% endif %}
+{% elif k=='category' %}{{cats[row[k]]}}{% if tab=='plan' %} · {{dict(a='А',b='Б',both='Общее')[row.lane]}}{% endif %}{% elif k in ['cap','amount'] %}{{row[k]|money}}{% else %}{{row[k] or "—"}}{% endif %}</td>{% endfor %}
+<td><form method="post" onsubmit="if(!window.confirm('Удалить запись{{' и все данные поездки' if not t}}?'))return false; this.elements.namedItem('confirm').value='yes'">
+<input type="hidden" name="csrf" value="{{token}}"><input type="hidden" id="confirmation{{row.id}}" name="confirm" value=""><button class="remove" name="delete" value="{{row.id}}">Удалить</button></form></td></tr>{% endfor %}</table>
+{% else %}<p>Записей пока нет. Заполните форму выше.</p>{% endif %}</article>
+{% endif %}{% endif %}{% if t.sample %}<footer>Учебные данные, цены и результаты вымышлены</footer>{% endif %}
+{% else %}
+<div class="periods" role="navigation" aria-label="Поездки по датам">
+{% for k,v in periods.items() %}<a href="{{'/' if k=='all' else '/?period='~k}}" {% if period==k %}aria-current="page"{% endif %}>{{v}} <span>{{counts[k]}}</span></a>{% endfor %}
+</div>
+<div class="grid">
+{% for row in items %}
+{% set cost=spent.get(row.id,0) %}{% set left=row.cap-cost %}
+<article class="trip">
+<div class="art" data-cover="{{row.id}}" style="background-image:url(/static/{{'city' if row.sample=='Казань' else 'sea' if row.sample else ['lake','sea','city'][row.id%3]}}.jpg)">
+<div class="pin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10"/><circle cx="12" cy="10" r="2.5"/></svg>{{row.place}}</div>
+<form method="post" onsubmit="if(!window.confirm('Удалить запись{{' и все данные поездки' if not t}}?'))return false; this.elements.namedItem('confirm').value='yes'">
+<input type="hidden" name="csrf" value="{{token}}"><input type="hidden" id="confirmation{{row.id}}" name="confirm" value=""><button class="remove" name="delete" value="{{row.id}}" aria-label="Удалить поездку" title="Удалить поездку"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6H21M9 6V3H15V6M5 6L6 21H18L19 6M10 10V17M14 10V17"/></svg></button></form>
+</div><div class="info"><a class="open" href="/{{row.id}}/plan">{{row.title}}<span>↗</span></a>
+<p>{{dates(row.start,row.end)}}</p>
+<div class="line"><span>Потрачено</span><span>Лимит</span></div>
+<div class="line amounts"><b>{{cost|money}}</b><b>{{row.cap|money}}</b></div>
+<meter min="0" max="{{row.cap or 1}}" value="{{cost}}" aria-label="Потрачено из лимита"></meter>
+<div class="line"><strong class="{{'red' if left<0}}">{{'Превышение' if left<0 else 'Остаток'}} {{left|abs|money}}</strong>{% if row.sample %}<small>Учебная поездка</small>{% endif %}</div></div></article>
+{% else %}<article class="noTrips"><h2>{{dict(all='Пока нет поездок',current='Сейчас нет активных поездок',future='Будущих поездок пока нет',past='Завершённых поездок пока нет')[period]}}</h2>
+{% if period=='current' %}<p>В день выезда поездка появится здесь и останется до конца дня возвращения.</p>{% elif period=='past' %}<p>После возвращения здесь будут доступны маршрут и итоги расходов.</p>{% else %}<p>Нажмите «Новая поездка», чтобы выбрать город, даты и бюджет.</p>{% endif %}
+{% if counts.all %}<a href="/">Все поездки →</a>{% endif %}</article>{% endfor %}
+</div>{% endif %}</main>
+<dialog id="sheet" aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><h2 id="heading">{{action}}</h2>
+<form method="post" class="entry" action="{{request.path}}"><input type="hidden" name="csrf" value="{{token}}">
+{% for k in keys %}<label>{{'Город' if tab=='trips' and k=='place' else labels[k]}} *
+{% if k=='category' %}<select name="{{k}}" required><option value="">Выберите</option>{% for id,name in cats.items() %}<option value="{{id}}" {{'selected' if request.form.get(k)==id|string}}>{{name}}</option>{% endfor %}</select>
+{% else %}<input required name="{{k}}" value="{{request.form.get(k,'')}}" {% if k in ['start','end','day'] %}type="date"{% endif %} {% if k=='day' %}min="{{t.start}}" max="{{t.end}}"{% endif %}{% if k in ['amount','cap'] %}inputmode="decimal" placeholder="0,00"{% endif %}>{% endif %}
+{% if k in errors %}<b class="red">{{errors[k]}}</b>{% endif %}</label>
+{% if tab=='trips' and k=='place' %}
+<div class="citybox"><div id="suggestions" role="listbox" hidden></div></div>
+<label>Страна<select name="country" data-value="{{request.form.get('country','')}}"><option value="">Определить по городу</option></select></label>
+<div class="fx" id="previewRate" hidden><span role="status"></span></div>
+<script id="countries" type="application/json">{{currencies|tojson}}</script>
+{% endif %}{% endfor %}
+{% if tab=='route' %}<input type="hidden" name="editing" value="{{request.form.get('editing','')}}">
+<label>Ветка маршрута<select name="lane">{% for k,name in [('both','Общий пункт'),('a','А · '~graph.names.a),('b','Б · '~graph.names.b)] %}<option value="{{k}}" {{'selected' if request.form.get('lane')==k}}>{{name}}</option>{% endfor %}</select></label>
+<label>Время на месте<input type="time" name="clock" value="{{request.form.get('clock','')}}"></label><label>Стоимость пункта, ₽<input inputmode="decimal" name="estimate" value="{{request.form.get('estimate','')}}" placeholder="0 для бесплатного, пусто — неизвестно"></label>{% endif %}
+<button>Добавить</button></form>
+{% if tab=='route' and not about and not guide and not desk %}<form hidden id="removeNode" method="post" onsubmit="return confirm('Удалить пункт?')"><input name="csrf" type="hidden" value="{{token}}"><input type="hidden" name="confirm" value="yes"><button name="delete" class="remove">Удалить пункт</button></form>{% endif %}</dialog><dialog id="calendar"><button type="button" aria-label="Закрыть" id="calClose">×</button><h2 id="calTitle"></h2><div id="calBody"></div></dialog><dialog id="trash"><h2>Удалить запись?</h2><p></p><form method="dialog"><button value="cancel">Отмена</button><button value="yes">Удалить</button></form></dialog>
+<script src="/static/surface.js"></script></body></html>

@@ -1,0 +1,25 @@
+<section class="cityInfo">
+<article class="cityIntro">{% if about.photos %}<div class="art cityHero" data-src="{{about.photos[0].image}}"><a class="credit" target="_blank" rel="noreferrer" href="{{about.photos[0].credit}}">Фото · Wikimedia Commons ↗</a></div>{% else %}<div class="art" data-cover="{{t.id}}"></div>{% endif %}<div>
+<small>{{t.place}} · Знакомство с городом</small>
+<h2>{{t.place}}</h2>{% if about.intro %}<p>{{about.intro}}</p>{% endif %}
+<b>{{about.title}}</b>
+<p>{{about.culture or 'Описание города пока недоступно. Посмотрите путеводитель по ссылке ниже.'}}</p>
+</div></article>
+{% if about.photos %}
+<div class="landmarks">
+{% for pic in about.photos %}
+<article><button type="button" class="viewPhoto" aria-label="Увеличить фото · {{pic.title}}"><img src="{{pic.image}}" data-small="{{pic.small}}" alt="{{pic.title}}" referrerpolicy="no-referrer"><span aria-hidden="true">⤢</span></button>
+<div><h3>{{pic.title}}</h3>{% if pic.detail %}<p>{{pic.detail}}</p>{% endif %}<a href="{{pic.credit}}" target="_blank" rel="noreferrer">Фото и лицензия ↗</a></div></article>
+{% endfor %}
+</div>
+<dialog id="photoZoom"><button type="button" aria-label="Закрыть фото">×</button><img alt="" referrerpolicy="no-referrer"><div></div></dialog>
+<script defer src="/static/gallery.js"></script>
+{% endif %}
+<article><h2>Что попробовать</h2><p>{{about.food or 'В путеводителе нет описания местной кухни. В гиде можно посмотреть заведения и цены.'}}</p><a href="/{{t.id}}/route?guide=1#dining">Где поесть ↗</a></article>
+<article><h2>Идея для прогулки</h2><p>{{about.walk or 'Выберите интересные места в гиде и добавьте их в маршрут.'}}</p><a href="/{{t.id}}/route?guide=1#sights">Куда сходить ↗</a></article>
+{% if about.tip %}<article class="cityDay"><h2>{{'Как спланировать день' if about.links else 'Как передвигаться'}}</h2><p>{{about.tip}}</p><a href="/{{t.id}}/route">Открыть план по дням →</a></article>{% endif %}
+<div class="searchLinks">
+{% for url in about.links %}<a href="{{url}}" rel="noreferrer" target="_blank">Подробнее · {{loop.index}} ↗</a>{% endfor %}
+<a href="{{about.url}}" rel="noreferrer" target="_blank">Викигид · {{t.place}} ↗</a>
+{% if not about.links %}<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">Фрагменты Викигида · CC BY-SA 4.0</a>{% endif %}
+</div></section>

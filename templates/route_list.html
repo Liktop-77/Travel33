@@ -1,0 +1,10 @@
+<article class="agenda"><h2>План по дням</h2><p>Оценки показывают стоимость программы дня. Вручную введённые оценки не меняют смету и расходы.</p>
+{% for day,entries in tools.days.items() %}
+<div class="pair dayHead"><b>{{dates(day,day)}}</b>
+{% set priced=entries|rejectattr('estimate','none')|list %}
+<b>{{priced|sum(attribute='estimate')|money if priced else 'Нет оценки'}}{% if priced and priced|length<entries|length %} · частично{% endif %}</b></div>
+{% set group=namespace(last='') %}
+{% for item in entries %}{% set slot='Без времени' if not item.clock else 'Утро' if item.clock<'12:00' else 'День' if item.clock<'18:00' else 'Вечер' %}
+{% if slot!=group.last %}<h3>{{slot}}</h3>{% set group.last=slot %}{% endif %}<div class="stopRow"><b>{{item.clock or '—'}}</b><div><b>{{item.place}}</b><br>{{item.note}}{% if item.estimate!=none %}<br>{{item.estimate|money}}{% endif %}</div>
+<form method="post" onsubmit="return confirm('Удалить пункт?')"><input name="csrf" type="hidden" value="{{token}}"><input type="hidden" name="confirm" value="yes"><button name="delete" class="remove" value="{{item.id}}">Удалить</button></form></div>{% endfor %}
+{% else %}<p>Добавьте первый пункт маршрута или выберите место в гиде.</p>{% endfor %}</article>

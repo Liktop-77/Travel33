@@ -1,0 +1,46 @@
+<section class="toolGrid">
+<article class="focusCard">
+
+{% if tools.finished %}
+<h2>Итог поездки</h2>
+<strong>{{s.total|money}}</strong> за {{s.days}} дн.
+<p>{{'Превышение лимита' if s.left<0 else 'Осталось от лимита'}} · {{s.left|abs|money}}</p>
+<p>План {{s.planned|money}} · Разница {{(s.total-s.planned)|money}}</p>
+{% else %}
+<h2>Доступно в день</h2><strong>{{tools.allowance|money}}</strong>
+<p>Остаток распределён на {{tools.remaining}} дн. с {{'сегодняшнего дня' if tools.elapsed else 'начала поездки'}}.</p>
+{% if tools.forecast!=none %}<b>Прогноз за поездку · {{tools.forecast|money}}</b>
+<p>{{'Возможное превышение' if tools.forecast>t.cap else 'Запас'}} · {{(tools.forecast-t.cap)|abs|money}}</p>
+<small>Расходы по сегодняшний день делим на прошедшие дни, включая сегодня, и умножаем на срок поездки. Прогноз не ниже уже внесённых трат. Разовые платежи могут завысить оценку.</small>
+{% else %}Прогноз появится после первых трат в поездке.{% endif %}
+{% endif %}
+</article>
+<article><h2>Что изменилось?</h2>
+{% for r in tools.over %}<div class="pair"><span>{{r[0]}} {{'· без плана' if r[4]}}</span><b class="red">+{{r[3]|money}}</b></div>{% else %}<p>Превышений по категориям нет.</p>{% endfor %}
+{% if tools.expensive %}<h3>Самые дорогие дни</h3>{% for day,n in tools.expensive %}<div class="pair"><span>{{day}}</span><b>{{n|money}}</b></div>{% endfor %}{% endif %}
+</article></section>
+<article id="compare"><details {{'open' if tools.alt}}><summary>Калькулятор · сравнить с ручным планом</summary>
+<p>Измените суммы второго варианта. Расчёт независим от веток маршрута.</p>
+<form action="/{{t.id}}/tools/save" method="post">
+<input type="hidden" name="csrf" value="{{token}}"><input type="hidden" name="op" value="compare">
+<div class="compareRow"><b>Категория</b><b>План</b><b>Вручную, ₽</b></div>
+{% for name,p,f,d,u in s.rows %}{% set n=tools.alt.get(loop.index,p) %}
+<div class="compareRow"><label for="alt{{loop.index}}">{{name}}</label><span>{{p|money}}</span><input id="alt{{loop.index}}" name="{{loop.index}}" inputmode="decimal" required value="{{n//100}},{{'%02d'|format(n%100)}}"></div>{% endfor %}
+<div class="compareRow"><b>Итого</b><b>{{s.planned|money}}</b><b id="altTotal"></b></div>
+<p id="diff" aria-live="polite"></p><button>Сохранить расчёт</button></form></details></article>
+<script>
+const compare=document.querySelector('#compare form');
+function compareTotals(){
+ let total=0n;
+ for(const el of compare.querySelectorAll('input[inputmode]')){
+  const m=/^(\d{1,14})(?:[.,](\d{1,2}))?$/.exec(el.value);
+  if(!m){document.querySelector('#altTotal').textContent='—';document.querySelector('#diff').textContent='Проверьте суммы';return}
+  total+=100n*BigInt(m[1])+BigInt((m[2]||'').padEnd(2,'0'));
+ }
+ const fmt=x=>{if(x<0n)x=-x;return (x/100n).toLocaleString('ru-RU')+','+String(x%100n).padStart(2,'0')+' ₽'};
+ const delta=total-{{s.planned}}n, left={{t.cap}}n-total;
+ document.querySelector('#altTotal').textContent=fmt(total);
+ document.querySelector('#diff').textContent=(delta===0n?'Одинаковая стоимость':(delta>0n?'Дороже на ':'Дешевле на ')+fmt(delta))+' · '+(left<0n?'Выше лимита на ':'До лимита ')+fmt(left);
+}
+compare.oninput=compareTotals;compareTotals();
+</script>

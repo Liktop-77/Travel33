@@ -1,0 +1,30 @@
+.charts{display:grid;gap:18px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.charts small{color:var(--muted);display:block}.ringLayout{display:flex;align-items:center;gap:6%}
+.ring{position:relative;width:42%;max-width:215px;aspect-ratio:1}.ring>span{display:block;position:absolute;inset:0;border-radius:50%;mask:radial-gradient(closest-side,transparent 74%,black 75%)}
+.ring>div{position:absolute;inset:18%;display:grid;align-content:center;text-align:center;overflow-wrap:anywhere;font-size:clamp(.85rem,1.36vw,1.1rem)}
+.legend{flex:1}.legend>div{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:.92rem}.legend b{margin-left:auto;font-size:.84rem}
+.legend i{width:10px;height:10px;border-radius:50%}.barRead b{font-size:1.5rem;letter-spacing:-.03em}
+.bars{display:flex;overflow-x:auto;gap:5px;margin:12px 0;scrollbar-width:thin;padding:3px}
+.bars button{flex:1 0 46px;display:grid;gap:7px;color:var(--muted);background:none;font-size:.78rem;padding:0;border-radius:9px}
+.bars span{height:143px;display:flex;align-items:end;justify-content:center;background:repeating-linear-gradient(0deg,var(--edge) 0 1px,transparent 1px 35px)}
+.bars i{display:block;width:min(70%,44px);min-height:3px;border-radius:9px 9px 3px 3px;background:#88bdfc}
+.bars [aria-pressed=true]{color:var(--blue)}.bars [aria-pressed=true] i{background:linear-gradient(#399cff,#0067df)}
+#sky{--topsky:#166bb1;--bottomsky:#60b0de;isolation:isolate;position:relative;overflow:hidden;text-align:center;color:white;background:radial-gradient(ellipse at 85% 43%,#ffffff40,transparent 37%),linear-gradient(160deg,var(--topsky),var(--bottomsky));text-shadow:0 1px 5px #00325a45;padding:22px}
+#sky:is([data-sky=gray],[data-sky=fog],[data-sky=snow]){--topsky:#375573;--bottomsky:#90aec5}
+#sky:is([data-sky=storm],[data-sky=rain]){--topsky:#253453;--bottomsky:#5a7f9b}
+#sky:before,#sky:after{content:'';position:absolute;z-index:-1;inset:30% -10% 0;background:linear-gradient(#1b558152,#073353ba);clip-path:polygon(0 26%,15% 11%,25% 21%,43% 38%,62% 25%,76% 10%,87% 22%,100% 16%,100% 100%,0 100%)}
+#sky:after{inset:47% -10% 0;transform:scaleX(-1)}
+#sky .skyLabel{font-size:.77rem;letter-spacing:.07em;text-transform:uppercase}#sky h2{font-size:1.85rem;margin:2px 0;font-weight:550}
+#sky #outlook,#sky>a{color:white;font-size:.84rem;line-height:1.45}#sky>a{display:inline-block;margin-top:12px}
+#weatherPanel{display:flex;align-items:center;justify-content:center;gap:16px;margin:15px 0 21px;font-size:.9rem}
+#weatherPanel svg{width:83px;filter:drop-shadow(0 7px 14px #14386020)}
+.temp{font:300 4.4rem/1.1 'Segoe UI',sans-serif;letter-spacing:-.055em}
+#weatherDays,.conditions{display:flex;background:#0d345142;border:1px solid #ffffff45;border-radius:21px;padding:7px;backdrop-filter:blur(19px) saturate(145%);box-shadow:inset 0 1px #ffffff18}
+#weatherDays{gap:4px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#ffffff77 transparent}
+#weatherDays button{display:grid;scroll-snap-align:start;justify-items:center;flex:1 0 62px;background:transparent;color:white;font:500 .84rem/1.35 system-ui;padding:8px 4px;gap:3px;border-radius:15px;text-transform:capitalize}
+#weatherDays [aria-selected=true]{background:#ffffff38;box-shadow:inset 0 0 0 1px #ffffff74}
+#weatherDays svg{width:31px}.conditions{margin-top:10px;padding:12px 0;font-size:.8rem}
+.conditions div{flex:1}.conditions div+div{border-left:1px solid #ffffff40}.conditions b{display:block;font-size:1rem}
+@media(max-width:980px){.charts{display:block}.ring{max-width:195px}.ringLayout{justify-content:space-evenly}.legend{max-width:350px}}
+@media(max-width:520px){.ringLayout{flex-direction:column}.ring{width:164px}.legend{width:100%}.legend>div>div{display:flex;align-items:center;justify-content:space-between;flex:1}.legend b{width:58px;text-align:right}#sky{padding:16px}.conditions b{font-size:.89rem}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#weatherDays,.conditions{background:#163957}#weatherDays [aria-selected=true]{background:#306497}}

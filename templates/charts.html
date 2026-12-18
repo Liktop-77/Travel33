@@ -1,0 +1,31 @@
+{% set palette=['#007aff','#7163dc','#ff9626','#0eaa87','#ec5377'] %}
+{% if s.total %}
+<section class="charts">
+<article><h2>Структура расходов</h2>
+<div class="ringLayout">
+<div class="ring">
+<span aria-hidden="true" style="background:conic-gradient({% set arc=namespace(total=0) %}{% for name,p,f,d,u in s.rows %}{{palette[loop.index0]}} {{arc.total*100/s.total}}% {% set arc.total=arc.total+f %}{{arc.total*100/s.total}}%{{',' if not loop.last}}{% endfor %})"></span>
+
+<div><small>Потрачено</small><b>{{s.total|money}}</b></div></div>
+<div class="legend">{% for name,p,f,d,u in s.rows %}<div><i style="background:{{palette[loop.index0]}}"></i><div>{{name}}<small>{{f|money}}</small></div><b>{{'%.2f'|format(f*100/s.total)|replace('.',',')}}%</b></div>{% endfor %}</div>
+</div></article>
+<article><h2>Расходы по дням</h2>
+{% set peak=tools.expensive[0] %}
+<div class="barRead" aria-live="polite"><small>{{peak[0][8:]}}.{{peak[0][5:7]}}.{{peak[0][:4]}} · максимум</small><b>{{peak[1]|money}}</b></div>
+<div class="bars">
+{% for day,n in tools.series %}
+<button type="button" aria-pressed="{{'true' if day==peak[0] else 'false'}}" data-max="{{1 if n==tools.peak else 0}}" data-day="{{day[8:]}}.{{day[5:7]}}.{{day[:4]}}" data-cost="{{n|money}}" aria-label="{{day}} · {{n|money}}"><span><i style="height:{{100*n/tools.peak}}%"></i></span>{{day[8:]}}.{{day[5:7]}}</button>
+{% endfor %}</div>
+<small>Выберите день, чтобы увидеть сумму. {% if s.days>90 %}Показаны дни с расходами.{% endif %}</small>
+</article></section>
+<script>
+for(const bar of document.querySelectorAll('.bars button')){
+ bar.onclick=()=>{
+  document.querySelector('.bars [aria-pressed=true]').setAttribute('aria-pressed','false');
+  bar.setAttribute('aria-pressed','true');
+  document.querySelector('.barRead b').textContent=bar.dataset.cost;
+  document.querySelector('.barRead small').textContent=bar.dataset.day+(bar.dataset.max==='1'?' · максимум':'');
+ };
+}
+</script>
+{% else %}<article><h2>Расходы по категориям и дням</h2>Добавьте первый расход, чтобы увидеть диаграммы.</article>{% endif %}

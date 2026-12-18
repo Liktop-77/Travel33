@@ -1,0 +1,34 @@
+{% set g=graph %}
+{% set distinct=g.totals.a.missing or g.totals.b.missing or g.totals.a.value!=pricing.totals.a or g.totals.b.value!=pricing.totals.b %}
+<article id="map" data-selected="{{g.chosen}}">
+<div class="maphead"><h2>Схема поездки</h2><a href="/{{t.id}}/route.canvas">Obsidian · .canvas ↓</a></div>
+<form action="/{{t.id}}/route/options" method="post" id="choice">
+<input type="hidden" name="csrf" value="{{token}}">
+<div class="choices">{% for k in ['a','b'] %}{% set cost=g.totals[k] %}
+<button type="submit" name="chosen" value="{{k}}" aria-pressed="{{'true' if k==g.chosen else 'false'}}">
+<small>{{'А' if k=='a' else 'Б'}} · {{g.names[k]}} {{'✓' if k==g.chosen}}</small>
+<b>Смета {{pricing.totals[k]|money}}</b>{% if distinct %}<small>Маршрут · {{cost.price}}</small>{% endif %}<small>{{'Без цены · '~cost.missing if cost.missing else 'Стоимость всех пунктов известна' if cost.count else 'Нет пунктов'}}</small></button>{% endfor %}</div>
+{% set active=g.totals[g.chosen] %}
+<div class="maphead"><p>По смете · {{'выше лимита на' if s.planned>t.cap else 'до лимита'}} {{(t.cap-s.planned)|abs|money}} · Разница смет {{(pricing.totals.a-pricing.totals.b)|abs|money}}</p></div>
+<div class="maphead">{% if distinct %}<p>По маршруту · {% if active.count %}{{'Сверх лимита' if active.over else 'До лимита'}} · {{active.limit}}{% if active.missing %} по известным ценам{% endif %}{% else %}Добавьте первый пункт{% endif %}
+{% if g.totals.a.count and g.totals.b.count %} · Разница {{g.diff}} {{'по известным ценам' if g.totals.a.missing or g.totals.b.missing}}{% endif %}</p>{% endif %}
+<details><summary>Названия веток</summary>
+{% for k in ['a','b'] %}<label>Вариант {{'А' if k=='a' else 'Б'}}<input required maxlength="45" name="{{k}}" value="{{g.names[k]}}"></label>{% endfor %}
+<button name="chosen" value="{{g.chosen}}">Сохранить</button></details></div>
+</form>
+<div class="maphead controls"><div><button data-lane="both">＋ Общий</button><button data-lane="a">＋ А</button><button data-lane="b">＋ Б</button></div><div><button data-zoom="out" aria-label="Уменьшить">−</button><button data-zoom="fit">Вся схема</button><button data-zoom="in" aria-label="Увеличить">＋</button></div></div>
+<div class="viewport" tabindex="0" aria-label="Карта маршрута"><div class="paper" style="width:{{g.width}}px">
+<svg width="{{g.width}}" height="400" aria-hidden="true"></svg>
+{% for n in g.nodes %}
+<button class="point {{n.lane}} {{n.kind}}" id="n{{n.id}}" style="left:{{n.x}}px;top:{{n.y}}px" data-index="{{loop.index0}}">
+<small>{{n.subtitle}}</small><b>{{n.title}}</b><span>{{n.price}}{{' *' if n.kind=='option' and g.totals[n.lane].missing}}</span>
+<small>{% if n.item %}{{n.item.note}}{% elif n.kind=='option' %}＋ Добавить в ветку{% elif n.kind=='start' %}＋ Общий пункт{% else %}{{g.names[g.chosen]}} {{'· частично' if active.missing}}{% endif %}</small>
+</button>
+{% endfor %}
+</div></div>
+<p>Потяните поле для перемещения. Нажмите на пункт для редактирования. В стоимость каждой ветки входят общие пункты. Цены связанных статей обновляются при редактировании пункта. Оценки без статьи в смету не входят.</p>
+<script type="application/json" id="mapData">{{g|tojson}}</script>
+<script defer src="/static/roadmap.js"></script>
+</article>
+<details class="dayList"><summary>По дням · {{g.names[g.chosen]}}</summary>
+{% include 'route_list.html' %}</details>
